@@ -1,283 +1,478 @@
 # VisionQC — Automated Visual Quality Inspection
 
-**Dual-path defect detection for manufacturing: a supervised CNN classifier for known defect types, plus a from-scratch PaDiM anomaly detector that catches defects nobody has ever labelled.**
+VisionQC is a computer vision system for detecting manufacturing defects using supervised classification and anomaly detection. It combines a ResNet18 classifier with a PaDiM anomaly detector to identify known defects and flag deviations from normal parts.
 
-<!--
-  DEMO GIF GOES HERE — this is the single highest-value element of this README.
-  Generate the static version with:
-      PYTHONPATH=src python scripts/make_demo_assets.py --config configs/synthetic.yaml
-  then record 10-15s of the /docs page for the GIF and drop it in as:
-      ![VisionQC demo](docs/demo.gif)
--->
-![VisionQC — original | anomaly heatmap | Grad-CAM](docs/demo_grid.png)
+The project includes model training, threshold calibration, defect localisation, automated testing, and a FastAPI inference service.
 
-*Left to right: the input part, the PaDiM anomaly heatmap, and the classifier's Grad-CAM attention.*
+## Overview
 
----
+Manufacturing defects are often difficult to classify because labelled examples are limited. A classifier trained on known defects may struggle when presented with unfamiliar patterns.
 
-## The problem
+VisionQC addresses this through two inspection paths:
 
-Automated visual inspection sounds like a classification task. It isn't, and the reason is structural:
+- **Supervised classification:** ResNet18 identifies known defect categories.
+- **Anomaly detection:** PaDiM learns the distribution of normal image features and identifies unusual regions.
 
-> **Defects are rare by definition.** A healthy production line barely produces any. So labelled defect examples are scarce and expensive, and new defect types keep appearing that no classifier was ever trained on.
+A convolutional autoencoder is also included as a reconstruction-based baseline.
 
-A supervised classifier shown a defect type it has never seen doesn't say *"I'm unsure."* It confidently assigns it to the nearest class it knows — usually **"good"**. The part ships. You find out from a customer.
+The inspection system supports four defect categories in the synthetic dataset:
 
-VisionQC is designed around that constraint rather than around a dataset.
-
----
+- Scratches
+- Dents
+- Cracks
+- Contamination
 
 ## Architecture
 
-```
-                      ┌────────────────────┐
-   Part image ───────▶│   Preprocessing    │
-                      │  resize, normalise │
-                      └─────────┬──────────┘
-                                │
-              ┌─────────────────┴──────────────────┐
-              ▼                                    ▼
-   ┌──────────────────────┐          ┌──────────────────────────┐
-   │  SUPERVISED PATH     │          │   UNSUPERVISED PATH      │
-   │  ResNet18 classifier │          │   PaDiM (from scratch)   │
-   │  needs labelled      │          │   fitted on NORMAL parts │
-   │  defects             │          │   only — zero labels     │
-   └──────────┬───────────┘          └────────────┬─────────────┘
-              │                                   │
-              ▼                                   ▼
-   ┌──────────────────────┐          ┌──────────────────────────┐
-   │  Grad-CAM heatmap    │          │  Mahalanobis heatmap     │
-   │  + defect class      │          │  + anomaly score         │
-   └──────────┬───────────┘          └────────────┬─────────────┘
-              │                                   │
-              └───────────────┬───────────────────┘
-                              ▼
-                 ┌────────────────────────────┐
-                 │      DECISION LAYER        │
-                 │  cost-calibrated threshold │
-                 │  PASS / FAIL / REVIEW      │
-                 └─────────────┬──────────────┘
-                               ▼
-                 ┌────────────────────────────┐
-                 │   FastAPI  ·  Docker       │
-                 │   POST /inspect            │
-                 └────────────────────────────┘
+```mermaid
+flowchart TD
+    A[Input Image] --> B[Image Preprocessing]
+    B --> C[ResNet18 Classifier]
+    B --> D[PaDiM Anomaly Detector]
+    C --> E[Class Probabilities and Grad-CAM]
+    D --> F[Anomaly Score and Heatmap]
+    E --> G[Decision Layer]
+    F --> G
+    G --> H[PASS]
+    G --> I[FAIL]
+    G --> J[REVIEW]
 ```
 
-The two models fail in **largely uncorrelated ways**. The classifier is blind to unseen defect types; PaDiM can't name what it finds but flags any deviation from normal. Flagging when *either* fires catches strictly more than either alone.
+The decision layer combines predictions using thresholds calibrated on validation data. Inspection results include model scores, classification information and decision reasoning.
 
----
+## Evaluation Results
 
-## Results
+The following results were generated through the GitHub Actions model evaluation workflow using the synthetic inspection dataset.
 
-> Fill this in from your own `artifacts/<run>/results.md`. Numbers below are placeholders.
+### Experimental setup
 
-**Dataset:** MVTec AD (`bottle`) · **Test split:** N images, held out and untouched until final evaluation
-
-### Image-level detection
-
-| Model | AUROC | AUPR | Recall | Precision | F1 | FN | FP |
-|---|---|---|---|---|---|---|---|
-| Classifier (supervised) | — | — | — | — | — | — | — |
-| Autoencoder (baseline) | — | — | — | — | — | — | — |
-| **PaDiM** | — | — | — | — | — | — | — |
-| Fusion (OR) | n/a | n/a | — | — | — | — | — |
-
-*Fusion has no AUROC by construction — it outputs a hard decision, not a rankable score.*
-
-### Localisation (pixel level)
-
-| Model | Pixel AUROC | Peak-hit rate | Mean IoU (top 1%) |
-|---|---|---|---|
-| PaDiM | — | — | — |
-
-### Operating point & latency
-
-- **Threshold:** chosen by minimising `10×FN + 1×FP` on validation — see [`cost_curve.png`](docs/)
-- **Latency:** mean — ms, p95 — ms, CPU, batch size 1 (budget: < 2000 ms)
-
----
-
-## What makes this different from a typical CV portfolio project
-
-| Typical project | VisionQC |
+| Parameter | Value |
 |---|---|
-| Assumes balanced, fully-labelled data | Built around **scarce, expensive defect labels** |
-| One model | **Two models** with complementary blind spots |
-| Reports accuracy | Reports **recall, precision, AUROC, AUPR** — and explains why accuracy misleads at 2% defect rate |
-| `threshold = 0.5` | Threshold **derived from business cost**, with the curve to prove it |
-| Black box | **Grad-CAM + anomaly heatmaps**, used for debugging as much as for users |
-| Notebook | **Tested, containerised REST API** |
-| No failure discussion | **Explicit error analysis** on the worst false negatives and false positives |
-| `pip install anomalib` | **PaDiM implemented from scratch** — Mahalanobis, Cholesky solve, streaming covariance |
+| Dataset | Synthetic manufacturing defects |
+| Random seed | 42 |
+| Anomaly fitting images | 176 |
+| Classifier training images | 240 |
+| Validation images | 62 |
+| Held-out test images | 78 |
+| Normal test images | 30 |
+| Defective test images | 48 |
+| Device | CPU |
 
----
+The anomaly detector and classifier share normal training examples. Validation and test images are excluded from model fitting.
 
-## Quickstart
+### Image-level defect detection
 
-```bash
-git clone https://github.com/<you>/visionqc.git
-cd visionqc
+| Model | AUROC | AUPR | Recall | Precision | F1 |
+|---|---:|---:|---:|---:|---:|
+| ResNet18 | 99.03% | 99.51% | 97.92% | 95.92% | 96.91% |
+| PaDiM | **99.86%** | **99.92%** | **100%** | 92.31% | 96.00% |
+| Fusion (OR) | N/A | N/A | **100%** | 88.89% | 94.12% |
 
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-# CPU-only machine? Install torch from the CPU index first:
-#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+Fusion produces a binary inspection decision, so continuous ranking metrics are omitted.
 
-make all        # generate data → split → fit PaDiM → train AE + classifier → evaluate
+### Detection errors
+
+| Model | True positives | True negatives | False positives | False negatives |
+|---|---:|---:|---:|---:|
+| ResNet18 | 47 | 28 | 2 | 1 |
+| PaDiM | 48 | 26 | 4 | 0 |
+| Fusion (OR) | 48 | 24 | 6 | 0 |
+
+PaDiM detected all 48 defective images during this evaluation while incorrectly flagging four normal images. The classifier produced fewer false positives but missed one defect.
+
+Combining both models maintained full recall while increasing the number of false positives.
+
+### Defect localisation
+
+| Metric | PaDiM |
+|---|---:|
+| Pixel-level AUROC | 99.42% |
+| Peak-hit rate | 68.75% |
+| Mean IoU (top 1%) | 25.31% |
+
+The localisation results show that detecting an anomalous image is easier than identifying the exact boundaries of the defect.
+
+### Defect classification
+
+| Class | Precision | Recall | F1 | Samples |
+|---|---:|---:|---:|---:|
+| Good | 81.08% | 100% | 89.55% | 30 |
+| Contamination | 100% | 100% | 100% | 12 |
+| Crack | 100% | 91.67% | 95.65% | 12 |
+| Dent | 100% | 100% | 100% | 12 |
+| Scratch | 100% | 50% | 66.67% | 12 |
+
+- **Multiclass accuracy:** 91.03%
+- **Macro F1:** 90.37%
+- **Macro recall:** 88.33%
+
+Scratch classification was the weakest performing category. Six of the twelve scratch images were classified as normal by the multiclass prediction.
+
+### Inference latency
+
+Single-image inference was measured on CPU using 25 test images after a warm-up pass.
+
+| Metric | Latency |
+|---|---:|
+| Mean | 85.22 ms |
+| Median | 83.78 ms |
+| P95 | 88.79 ms |
+
+Measurements exclude image loading and network overhead.
+
+All reported results are from a synthetic dataset. Performance on real manufacturing images requires separate evaluation.
+
+## Implementation
+
+### ResNet18 classifier
+
+The supervised classifier uses a ResNet18 backbone with a classification head for normal and defective images.
+
+Training supports:
+
+- Backbone freezing and unfreezing
+- Separate learning rates for the backbone and classification head
+- Class weighting
+- Image augmentation
+- Validation-based model selection
+
+Grad-CAM generates visual explanations for individual class predictions.
+
+### PaDiM anomaly detection
+
+PaDiM is implemented directly in PyTorch.
+
+The implementation extracts intermediate CNN features and estimates a multivariate Gaussian distribution at each spatial location using normal training images.
+
+During inference, the Mahalanobis distance between extracted features and their fitted distributions produces an anomaly map.
+
+The implementation includes:
+
+- Multi-layer feature extraction
+- Streaming covariance estimation
+- Covariance regularisation
+- Cholesky decomposition
+- Triangular solves for distance computation
+- Gaussian smoothing of anomaly maps
+
+### Autoencoder
+
+A convolutional autoencoder learns to reconstruct normal images. Reconstruction errors provide an alternative anomaly detection method.
+
+The autoencoder is included in the training pipeline. The reported evaluation uses PaDiM as the active anomaly detection backend.
+
+### Threshold calibration
+
+Classification and anomaly detection thresholds are selected independently using validation data.
+
+The default cost function assigns a higher penalty to missed defects:
+
+```text
+Cost = 10 × False Negatives + 1 × False Positives
 ```
 
-Open `artifacts/synthetic/results.md`.
+The cost ratio is configurable.
 
-**No dataset download required.** `make data` generates a synthetic MVTec-layout dataset — brushed-metal parts with four defect types and pixel-perfect masks — so the full pipeline runs in minutes. Swap in real data by changing one path.
+| Threshold | Selected value |
+|---|---:|
+| Classifier | 0.487547 |
+| PaDiM | 23.8011 |
+| Normal anomaly score P95 | 30.2230 |
 
-### Serve it
+Thresholds remain fixed during final test evaluation.
+
+## Dataset preparation
+
+VisionQC supports an MVTec-style directory structure.
+
+```text
+dataset/
+├── train/
+│   └── good/
+├── test/
+│   ├── good/
+│   ├── scratch/
+│   ├── dent/
+│   ├── crack/
+│   └── contamination/
+└── ground_truth/
+    ├── scratch/
+    ├── dent/
+    ├── crack/
+    └── contamination/
+```
+
+The synthetic dataset generator creates manufacturing-style images with corresponding defect masks.
+
+Dataset splitting uses a fixed random seed and class-stratified sampling.
+
+The split verification checks for:
+
+- Overlapping training and test image paths
+- Overlapping training and validation image paths
+- Defective images entering anomaly training
+- Duplicate image paths within individual splits
+
+## Getting started
+
+### Installation
 
 ```bash
-make serve      # → http://localhost:8000/docs
+git clone https://github.com/agattu37/vison-qc.git
+cd vison-qc/visionqc
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
+
+### Run the complete pipeline
+
+```bash
+make all
+```
+
+This generates the synthetic dataset, creates the dataset splits, trains the models and evaluates their performance.
+
+The evaluation report is saved to:
+
+```text
+artifacts/synthetic/results.md
+```
+
+### Run individual stages
+
+```bash
+make data
+make splits
+make padim
+make autoencoder
+make classifier
+make evaluate
+```
+
+### Evaluate with MVTec AD
+
+After downloading the MVTec AD bottle dataset, prepare the dataset directory.
+
+```bash
+python scripts/prepare_dataset.py mvtec \
+    --src ~/Downloads/mvtec_anomaly_detection/bottle \
+    --dst data/mvtec/bottle
+```
+
+Run the pipeline using the MVTec configuration.
+
+```bash
+make all CONFIG=configs/mvtec_bottle.yaml
+```
+
+The supervised pipeline uses a custom stratified holdout because labelled defects are required for classifier training.
+
+Results obtained using this split should be distinguished from the standard MVTec AD benchmark protocol.
+
+## REST API
+
+The inference service is implemented using FastAPI.
+
+After training the models, start the server.
+
+```bash
+make serve
+```
+
+Interactive API documentation is available at:
+
+```text
+http://localhost:8000/docs
+```
+
+### Inspect an image
 
 ```bash
 curl -X POST http://localhost:8000/inspect \
-     -F "file=@data/synthetic/test/scratch/000.png" | python -m json.tool
+    -F "file=@data/synthetic/test/scratch/000.png"
 ```
 
-```json
-{
-  "decision": {
-    "verdict": "FAIL_ANOMALY",
-    "anomaly_score": 27.4,
-    "anomaly_normalised": 2.2,
-    "predicted_class": "good",
-    "classifier_flag": false,
-    "anomaly_flag": true,
-    "reasons": [
-      "classifier P(defect)=0.410 < threshold 0.717",
-      "anomaly score=27.400 >= threshold 11.461",
-      "deviation from normal with no matching known defect class"
-    ]
-  },
-  "latency_ms": 118.3,
-  "heatmap_png_base64": "iVBORw0KGgo..."
-}
-```
+The inspection response can include:
 
-Every verdict carries its own reasoning. When an operator asks *"why was this pulled?"*, the answer is in the payload.
+- Inspection verdict
+- Predicted defect class
+- Classifier probability
+- Anomaly score
+- Decision reasoning
+- Inference latency
+- Visual heatmap
 
-### Container
+### Inspection decisions
+
+| Verdict | Description |
+|---|---|
+| PASS | No configured defect threshold is exceeded |
+| FAIL_CLASSIFIED | A known defect is identified |
+| FAIL_ANOMALY | An anomalous pattern is detected |
+| REVIEW | Additional inspection is required |
+
+## Docker
+
+Build the inference image.
 
 ```bash
-make docker && make docker-run
+make docker
 ```
 
-### Real datasets
+Run the container.
 
 ```bash
-# MVTec AD — one category at a time
-python scripts/prepare_dataset.py mvtec --src ~/Downloads/mvtec_anomaly_detection/bottle \
-                                        --dst data/mvtec/bottle
-make all CONFIG=configs/mvtec_bottle.yaml RUN_DIR=artifacts/mvtec_bottle
-
-# Kaggle casting product dataset
-python scripts/prepare_dataset.py casting --src ~/Downloads/casting_data --dst data/casting
+make docker-run
 ```
 
----
-
-## Design decisions
-
-**One test set, shared by both models.** The two paths have incompatible training needs — one requires normal-only data, the other requires labelled defects. Giving each its own split would make their numbers incomparable. Instead a stratified 50% of the labelled pool is frozen as holdout, and an assertion runs on **every** split build verifying it's disjoint from all training splits.
-
-**The threshold is a business decision.** `0.5` is a convention from balanced classification, not a decision. VisionQC minimises `C_fn × FN + C_fp × FP` on validation, with the cost ratio as a config value. Change `10.0` to `50.0` and the operating point re-derives.
-
-**Calibrate on validation, evaluate on test.** Sweeping thresholds on the test set and reporting the best is a real, subtle leak. `evaluate.py` enforces the two stages structurally and logs them separately.
-
-**One inference path.** `InspectionEngine` owns preprocessing and scoring; both evaluation and the API call it. Neither has its own copy. This is the structural fix for training/serving skew.
-
-**PaDiM from scratch.** ~120 lines: streaming covariance accumulation in float64, ridge regularisation scaled to average variance, Cholesky factorisation with a triangular solve instead of an explicit matrix inverse. `anomalib` would be the production choice; understanding the algorithm was the point here.
-
-**Self-contained checkpoints.** PaDiM saves its backbone weights alongside the fitted Gaussians. Costs 45 MB, buys two things: the statistics can never be paired with a mismatched feature space, and the container needs no network at startup.
-
-**No OpenCV.** Gaussian blur is a separable conv in torch; colour maps come from matplotlib. One fewer heavy C dependency — which matters more than usual right after OpenCV's 5.x major bump.
-
-**Augmentation is domain-reasoned, not copy-pasted.** Rotation and brightness jitter, yes — parts arrive at arbitrary orientation under drifting factory lighting. Random erasing, **no**: it synthesises something visually identical to the contamination defect class. And PaDiM fits *without* augmentation, because rotation destroys the per-position distributions it depends on.
-
----
+The inference service requires access to the trained model artifacts.
 
 ## Testing
 
+The project contains 65 automated tests covering data processing, model behaviour, evaluation metrics and inspection decisions.
+
+Run the complete test suite:
+
 ```bash
-pytest -q       # 57 tests, ~7 seconds
+make test
 ```
 
-Tests target things that fail **silently**, because those are the ones that cost a week:
+Run the fast tests:
 
-- Do defects leak into the anomaly training split?
-- Does freezing actually freeze — including BatchNorm's running statistics?
-- Does `save()` → `load()` reproduce bit-identical scores?
-- Does the cost threshold actually favour recall as `C_fn` rises?
-- Does a missing model produce `REVIEW` rather than a silent stream of `PASS`?
+```bash
+make test-fast
+```
 
----
+Test coverage includes:
+
+- Dataset generation and mask validation
+- Training, validation and test separation
+- Reproducible dataset splitting
+- Backbone freezing and gradient propagation
+- Autoencoder reconstruction
+- PaDiM fitting and checkpoint restoration
+- Grad-CAM class sensitivity
+- Cost-based threshold selection
+- Inspection decision handling
+- Configuration validation
+
+## GitHub Actions
+
+Two workflows are included.
+
+### Continuous integration
+
+[VisionQC CI](https://github.com/agattu37/vison-qc/actions/workflows/ci.yml)
+
+Runs automatically on pushes and pull requests targeting the main branch.
+
+The workflow installs dependencies, checks Python syntax and executes the fast test suite.
+
+The current suite contains 62 fast tests and 3 additional slow tests.
+
+### Model evaluation
+
+[VisionQC Model Evaluation](https://github.com/agattu37/vison-qc/actions/workflows/evaluate.yml)
+
+This workflow can be triggered manually through GitHub Actions.
+
+It runs dataset generation, model training, threshold calibration and evaluation.
+
+The workflow exports the following artifacts:
+
+| File | Description |
+|---|---|
+| `results.json` | Machine-readable evaluation metrics |
+| `results.md` | Evaluation report |
+| `thresholds.json` | Calibrated decision thresholds |
+| `predictions.csv` | Individual test predictions |
+| `splits.json` | Dataset split manifest |
+| `plots/` | ROC curves, confusion matrices and score distributions |
+| `failures/` | Visual examples of incorrect anomaly predictions |
 
 ## Project structure
 
+```text
+visionqc/
+├── configs/
+│   ├── synthetic.yaml
+│   └── mvtec_bottle.yaml
+├── scripts/
+├── src/
+│   └── visionqc/
+│       ├── api/
+│       │   └── main.py
+│       ├── data/
+│       │   ├── datasets.py
+│       │   ├── splits.py
+│       │   └── synthetic.py
+│       ├── explain/
+│       │   ├── gradcam.py
+│       │   └── overlay.py
+│       ├── models/
+│       │   ├── autoencoder.py
+│       │   ├── classifier.py
+│       │   └── padim.py
+│       ├── config.py
+│       ├── decision.py
+│       ├── evaluate.py
+│       ├── fit_padim.py
+│       ├── inference.py
+│       ├── metrics.py
+│       ├── train_autoencoder.py
+│       ├── train_classifier.py
+│       └── utils.py
+├── tests/
+│   ├── test_splits.py
+│   └── test_visionqc.py
+├── Dockerfile
+├── Makefile
+├── requirements.txt
+└── README.md
 ```
-src/visionqc/
-├── config.py           typed config, YAML, saved with every run
-├── data/
-│   ├── synthetic.py    MVTec-layout dataset generator
-│   ├── splits.py     ⭐ leak-free split protocol
-│   └── datasets.py     v2 transforms, class weights
-├── models/
-│   ├── classifier.py   ResNet18 + staged unfreezing
-│   ├── autoencoder.py  conv AE baseline
-│   └── padim.py      ⭐ PaDiM from scratch
-├── explain/
-│   ├── gradcam.py    ⭐ Grad-CAM from scratch (hooks)
-│   └── overlay.py      heatmap rendering
-├── metrics.py        ⭐ metrics + cost-based thresholds
-├── decision.py       ⭐ scores → PASS/FAIL/REVIEW
-├── inference.py      ⭐ shared engine (no training/serving skew)
-└── api/main.py         FastAPI service
-```
-
-Every module opens with a docstring explaining **why it exists**, not just what it does.
-
----
 
 ## Limitations
 
-Stated plainly, because hiding them is worse than having them.
+- Current published metrics are based on synthetic manufacturing images.
+- The held-out test set contains 78 images.
+- Scratch classification requires further improvement.
+- PaDiM depends on consistent spatial alignment between images.
+- The current cost ratio is an experimental assumption.
+- Generalisation to previously unseen defect categories has not been independently measured.
+- Real-world production performance has not been validated.
 
-1. **Synthetic data is easier than real data.** Use it to validate the pipeline; report MVTec numbers as the real result.
-2. **PaDiM assumes aligned parts.** Per-position Gaussians degrade under arbitrary rotation. PatchCore handles that better.
-3. **Grad-CAM is coarse** — 8×8 upsampled at 256px input. Good for regions, not pixels. The PaDiM map is the better localiser.
-4. **The 10:1 cost ratio is a defensible placeholder**, not a measured business figure.
-5. **Small test set** — confidence intervals on AUROC are wide and currently unreported.
-6. **No drift monitoring.** A real deployment needs to detect when *normal itself* shifts.
-7. **The supervised path is deliberately data-starved** (~10 labelled images per defect class). That's the honest reflection of the problem, and it's precisely the argument for the unsupervised path.
+## Future improvements
 
-## Future work
+- Evaluate the models on real industrial inspection datasets.
+- Compare PaDiM against PatchCore and the autoencoder baseline.
+- Improve scratch detection using additional training examples.
+- Add confidence intervals for evaluation metrics.
+- Investigate model quantisation for edge deployment.
+- Introduce monitoring for changes in incoming image distributions.
 
-- **PatchCore** — drops the alignment assumption, generally scores higher
-- **Active learning** — `FAIL_ANOMALY` verdicts already identify exactly the images worth human labelling; route them to a reviewer and discover new defect classes over time
-- **Bootstrap confidence intervals** on all reported metrics
-- **Learned fusion** — a logistic regression on both scores, once there's enough labelled data to fit it honestly
-- **ONNX / int8 quantisation** for edge deployment
+## Technology stack
 
----
-
-## Stack
-
-PyTorch 2.13 · torchvision 0.28 · scikit-learn 1.8 · FastAPI 0.141 · Pydantic 2.13 · Docker
+- Python
+- PyTorch
+- Torchvision
+- NumPy
+- Scikit-learn
+- Matplotlib
+- FastAPI
+- Pydantic
+- Docker
+- Pytest
+- GitHub Actions
 
 ## References
 
-- Defard et al., *PaDiM: a Patch Distribution Modeling Framework for Anomaly Detection and Localization*, ICPR 2021
-- Roth et al., *Towards Total Recall in Industrial Anomaly Detection* (PatchCore), CVPR 2022
-- Selvaraju et al., *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization*, ICCV 2017
-- Bergmann et al., *MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection*, CVPR 2019
+- Defard et al., *PaDiM: a Patch Distribution Modeling Framework for Anomaly Detection and Localization*, ICPR 2021.
+- Selvaraju et al., *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization*, ICCV 2017.
+- Bergmann et al., *MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection*, CVPR 2019.
 
 ## License
 
