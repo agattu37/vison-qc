@@ -1,0 +1,81 @@
+name: VisionQC Model Evaluation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    defaults:
+      run:
+        working-directory: visionqc
+
+    env:
+      PYTHONPATH: src
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      MPLBACKEND: Agg
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: visionqc/requirements.txt
+
+      # Install project dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      # Generate the synthetic inspection dataset
+      - name: Generate dataset
+        run: make data
+
+      - name: Create dataset splits
+        run: make splits
+
+      # Train each model
+      - name: Fit PaDiM
+        run: make padim
+
+      - name: Train autoencoder
+        run: make autoencoder
+
+      - name: Train classifier
+        run: make classifier
+
+      # Evaluate model performance
+      - name: Evaluate models
+        run: make evaluate
+
+      - name: Display evaluation results
+        run: |
+          cat artifacts/synthetic/results.md
+          cat artifacts/synthetic/results.md >> "$GITHUB_STEP_SUMMARY"
+
+      # Save evaluation reports and plots
+      - name: Upload evaluation results
+        uses: actions/upload-artifact@v4
+        with:
+          name: visionqc-evaluation-results
+          path: |
+            visionqc/artifacts/synthetic/results.json
+            visionqc/artifacts/synthetic/results.md
+            visionqc/artifacts/synthetic/thresholds.json
+            visionqc/artifacts/synthetic/predictions.csv
+            visionqc/artifacts/synthetic/splits.json
+            visionqc/artifacts/synthetic/plots/
+            visionqc/artifacts/synthetic/failures/
+          retention-days: 30
+          if-no-files-found: error
