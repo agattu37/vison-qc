@@ -1,57 +1,111 @@
-# VisionQC — one command per pipeline stage.
-#
-# WHY A MAKEFILE: a reviewer (or interviewer) should be able to reproduce your
-# entire project with `make all`. If your README says "run these nine commands
-# in order", most people run zero of them.
+# VisionQC - Automated Visual Quality Inspection Pipeline
 
+# Default configuration
 CONFIG ?= configs/synthetic.yaml
-RUN_DIR ?= artifacts/synthetic
-PY = PYTHONPATH=src python3
+PYTHON ?= python3
+PY = PYTHONPATH=src $(PYTHON)
 
-.PHONY: help setup data splits padim autoencoder classifier evaluate all serve test docker docker-run clean
+# Read dataset and output paths from the selected configuration
+DATA_ROOT = $(shell $(PY) -c "from visionqc.config import Config; print(Config.from_yaml('$(CONFIG)').data.root)")
+RUN_DIR = $(shell $(PY) -c "from visionqc.config import Config; print(Config.from_yaml('$(CONFIG)').run_dir)")
 
+# Docker image configuration
+IMAGE_NAME ?= visionqc:latest
+
+# Available pipeline commands
+.PHONY: help setup data check-data splits padim autoencoder classifier evaluate all serve test test-fast docker docker-run clean
+
+# Display available commands
 help:
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+	@echo "VisionQC - Available Commands"
+	@echo "-----------------------------"
+	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  %-16s %s\n", $$1, $$2}'
 
-setup:        ## Install dependencies
-	pip install -r requirements.txt
+# Install project dependencies
+setup: ## Install required Python packages
+	$(PYTHON) -m pip install -r requirements.txt
 
-data:         ## Generate the synthetic dataset
+# Generate synthetic data only when using the synthetic configuration
+data: ## Prepare the selected dataset
+ifeq ($(CONFIG),configs/synthetic.yaml)
 	$(PY) -m visionqc.data.synthetic --root data/synthetic
+else
+	@echo "Using existing dataset: $(DATA_ROOT)"
+	@$(MAKE) check-data
+endif
 
-splits:       ## Build the leak-checked split manifest
-	$(PY) -m visionqc.data.splits --root data/synthetic --out $(RUN_DIR)/splits.json
+# Verify the dataset directory structure
+check-data: ## Validate dataset paths
+	@test -n "$(DATA_ROOT)" || (echo "Invalid dataset configuration"; exit 1)
+	@test -d "$(DATA_ROOT)/train/good" || (echo "Missing training images"; exit 1)
+	@test -d "$(DATA_ROOT)/test" || (echo "Missing test images"; exit 1)
+	@echo "Dataset validation completed."
 
-padim:        ## Fit PaDiM on normal images only
-	$(PY) -m visionqc.fit_padim --config $(CONFIG)
+# Build training, validation and test splits
+splits: check-data ## Create the dataset split manifest
+	@test -n "$(RUN_DIR)" || (echo "Invalid output directory"; exit 1)
+	mkdir -p "$(RUN_DIR)"
+	$(PY) -m visionqc.data.splits \
+		--root "$(DATA_ROOT)" \
+		--out "$(RUN_DIR)/splits.json" \
+		--holdout-frac $(shell $(PY) -c "from visionqc.config import Config; print(Config.from_yaml('$(CONFIG)').data.holdout_frac)") \
+		--val-frac $(shell $(PY) -c "from visionqc.config import Config; print(Config.from_yaml('$(CONFIG)').data.val_frac)") \
+		--seed $(shell $(PY) -c "from visionqc.config import Config; print(Config.from_yaml('$(CONFIG)').seed)")
 
-autoencoder:  ## Train the autoencoder baseline
-	$(PY) -m visionqc.train_autoencoder --config $(CONFIG)
+# Fit the PaDiM anomaly detector
+padim: ## Fit PaDiM using normal training images
+	$(PY) -m visionqc.fit_padim --config "$(CONFIG)"
 
-classifier:   ## Train the supervised classifier
-	$(PY) -m visionqc.train_classifier --config $(CONFIG)
+# Train the autoencoder baseline
+autoencoder: ## Train the autoencoder model
+	$(PY) -m visionqc.train_autoencoder --config "$(CONFIG)"
 
-evaluate:     ## Calibrate thresholds and produce the full report
-	$(PY) -m visionqc.evaluate --config $(CONFIG)
+# Train the supervised defect classifier
+classifier: ## Train the ResNet classifier
+	$(PY) -m visionqc.train_classifier --config "$(CONFIG)"
 
-all: data splits padim autoencoder classifier evaluate  ## Full pipeline from scratch
-	@echo "Done. Report: $(RUN_DIR)/results.md"
+# Evaluate trained models and generate performance reports
+evaluate: ## Calibrate thresholds and evaluate model performance
+	$(PY) -m visionqc.evaluate --config "$(CONFIG)"
 
-serve:        ## Run the API locally at http://localhost:8000/docs
-	VISIONQC_RUN_DIR=$(RUN_DIR) PYTHONPATH=src \
-	  uvicorn visionqc.api.main:app --reload --port 8000
+# Run each pipeline stage in the correct order
+all: ## Execute the complete inspection pipeline
+	$(MAKE) data
+	$(MAKE) splits
+	$(MAKE) padim
+	$(MAKE) autoencoder
+	$(MAKE) classifier
+	$(MAKE) evaluate
+	@echo "Pipeline completed successfully."
+	@echo "Evaluation report: $(RUN_DIR)/results.md"
 
-test:         ## Run the test suite
-	python3 -m pytest -q
+# Start the FastAPI inspection service
+serve: ## Start the local API server
+	@test -n "$(RUN_DIR)" || (echo "Invalid output directory"; exit 1)
+	VISIONQC_RUN_DIR="$(RUN_DIR)" $(PY) -m uvicorn \
+		visionqc.api.main:app --reload --port 8000
 
-test-fast:    ## Run tests, skipping the slow ones
-	python3 -m pytest -q -m "not slow"
+# Execute all automated tests
+test: ## Run the complete test suite
+	$(PY) -m pytest -v
 
-docker:       ## Build the serving image
-	docker build -t visionqc:latest .
+# Execute automated tests excluding slow tests
+test-fast: ## Run fast tests
+	$(PY) -m pytest -q -m "not slow"
 
-docker-run:   ## Run the container
-	docker run --rm -p 8000:8000 -e VISIONQC_RUN_DIR=/app/$(RUN_DIR) visionqc:latest
+# Build the Docker image
+docker: ## Build the Docker container image
+	docker build -t "$(IMAGE_NAME)" .
 
-clean:        ## Remove generated artifacts (keeps datasets)
-	rm -rf artifacts/ .pytest_cache/ && find . -name __pycache__ -type d -exec rm -rf {} +
+# Run the containerized inspection service
+docker-run: ## Start the Docker container
+	@test -n "$(RUN_DIR)" || (echo "Invalid output directory"; exit 1)
+	docker run --rm -p 8000:8000 \
+		-e VISIONQC_RUN_DIR="/app/$(RUN_DIR)" \
+		"$(IMAGE_NAME)"
+
+# Remove temporary files while preserving trained models
+clean: ## Remove Python and pytest cache files
+	rm -rf .pytest_cache/
+	find src tests -type d -name '__pycache__' -exec rm -rf {} +
+	@echo "Cache files removed."
