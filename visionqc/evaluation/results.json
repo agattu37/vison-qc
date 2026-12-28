@@ -1,0 +1,231 @@
+{
+  "run_name": "synthetic",
+  "dataset": "data/synthetic",
+  "device": "cpu",
+  "seed": 42,
+  "config": "configs/synthetic.yaml",
+  "classes": [
+    "good",
+    "contamination",
+    "crack",
+    "dent",
+    "scratch"
+  ],
+  "holdout_frac": 0.5,
+  "val_frac": 0.2,
+  "split_sizes": {
+    "anomaly_fit": 176,
+    "sup_train": 240,
+    "sup_val": 62,
+    "test": 78
+  },
+  "image_level": {
+    "classifier": {
+      "threshold": 0.4875474700489156,
+      "accuracy": 0.9615384615384616,
+      "precision": 0.9591836734693877,
+      "recall": 0.9791666666666666,
+      "f1": 0.9690721649484536,
+      "specificity": 0.9333333333333333,
+      "auroc": 0.9902777777777778,
+      "aupr": 0.9951260815118399,
+      "tp": 47,
+      "fp": 2,
+      "tn": 28,
+      "fn": 1,
+      "n": 78
+    },
+    "padim": {
+      "threshold": 23.801107137870414,
+      "accuracy": 0.9487179487179487,
+      "precision": 0.9230769230769231,
+      "recall": 1.0,
+      "f1": 0.9600000000000001,
+      "specificity": 0.8666666666666667,
+      "auroc": 0.9986111111111111,
+      "aupr": 0.9991666666666669,
+      "tp": 48,
+      "fp": 4,
+      "tn": 26,
+      "fn": 0,
+      "n": 78
+    },
+    "fusion (OR)": {
+      "auroc": null,
+      "aupr": null,
+      "threshold": null,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "accuracy": 0.9230769230769231,
+      "specificity": 0.8,
+      "tp": 48,
+      "tn": 24,
+      "fp": 6,
+      "fn": 0,
+      "n": 78
+    }
+  },
+  "localisation": {
+    "padim": {
+      "n_defective": 48,
+      "peak_hit_rate": 0.6875,
+      "mean_iou": 0.25314803393783486,
+      "pixel_auroc": 0.9941602686435868,
+      "n_images": 78
+    }
+  },
+  "threshold_choices": {
+    "anomaly (min cost)": {
+      "threshold": 23.801107137870414,
+      "strategy": "min_cost",
+      "expected_cost": 17.0,
+      "recall": 0.9166666666666666,
+      "precision": 0.6111111111111112,
+      "f1": 0.7333333333333334,
+      "rationale": "Minimises 10*FN + 1*FP on the validation split. At this point: recall=0.917, precision=0.611, FN=1, FP=7, total cost=17."
+    },
+    "anomaly (recall>=0.9)": {
+      "threshold": 24.13787480483083,
+      "strategy": "recall>=0.90",
+      "expected_cost": null,
+      "recall": 0.9166666666666666,
+      "precision": 0.6111111111111112,
+      "f1": 0.7333333333333334,
+      "rationale": "Highest threshold achieving recall >= 0.90 on validation, which maximises precision subject to that constraint. Achieved recall=0.917, precision=0.611."
+    },
+    "classifier (min cost)": {
+      "threshold": 0.4875474700489156,
+      "strategy": "min_cost",
+      "expected_cost": 2.0,
+      "recall": 1.0,
+      "precision": 0.8571428571428571,
+      "f1": 0.923076923076923,
+      "rationale": "Minimises 10*FN + 1*FP on the validation split. At this point: recall=1.000, precision=0.857, FN=0, FP=2, total cost=2."
+    }
+  },
+  "cost_false_negative": 10.0,
+  "cost_false_positive": 1.0,
+  "thresholds": {
+    "classifier": 0.4875474700489156,
+    "anomaly": 23.801107137870414,
+    "anomaly_p95_good": 30.222957229614245
+  },
+  "classifier_multiclass": {
+    "classes": [
+      "good",
+      "contamination",
+      "crack",
+      "dent",
+      "scratch"
+    ],
+    "per_class": {
+      "good": {
+        "precision": 0.8108108108108109,
+        "recall": 1.0,
+        "f1": 0.8955223880597015,
+        "support": 30
+      },
+      "contamination": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      },
+      "crack": {
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "support": 12
+      },
+      "dent": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      },
+      "scratch": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 12
+      }
+    },
+    "macro_f1": 0.9037421587713605,
+    "macro_recall": 0.8833333333333332,
+    "accuracy": 0.9102564102564102,
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        11,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        12,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        6
+      ]
+    ]
+  },
+  "latency": {
+    "mean_ms": 85.22068367999509,
+    "p50_ms": 83.78128899994408,
+    "p95_ms": 88.79039560004003,
+    "n": 25,
+    "device": "cpu"
+  },
+  "error_analysis": {
+    "false_negatives": [],
+    "false_positives": [
+      {
+        "path": "data/synthetic/test/good/044.png",
+        "true_class": "good",
+        "anomaly_score": 25.5223388671875,
+        "panel": "artifacts/synthetic/failures/fp_00_good_25.522.png"
+      },
+      {
+        "path": "data/synthetic/test/good/019.png",
+        "true_class": "good",
+        "anomaly_score": 25.474388122558594,
+        "panel": "artifacts/synthetic/failures/fp_01_good_25.474.png"
+      },
+      {
+        "path": "data/synthetic/test/good/047.png",
+        "true_class": "good",
+        "anomaly_score": 24.716623306274414,
+        "panel": "artifacts/synthetic/failures/fp_02_good_24.717.png"
+      },
+      {
+        "path": "data/synthetic/test/good/016.png",
+        "true_class": "good",
+        "anomaly_score": 23.91939353942871,
+        "panel": "artifacts/synthetic/failures/fp_03_good_23.919.png"
+      }
+    ]
+  }
+}
