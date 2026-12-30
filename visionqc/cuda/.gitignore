@@ -1,0 +1,9 @@
+*.bin
+*.o
+*.so
+__pycache__/
+/cpu
+/gpu
+/visionqc/
+/hardware.txt
+/VisionQC_results.zip

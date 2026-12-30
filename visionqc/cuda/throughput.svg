@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="760"><rect width="100%" height="100%" fill="white"/><g font-family="monospace" fill="#10273c"><text x="15" y="26" font-size="17">PaDiM · synthetic images per second</text>
+<text x='15' y='52'>openmp   B=1</text><rect x='210' y='40' width='2.53' height='14' fill='#37699a'/><text x='682' y='52'>233.9</text>
+<text x='15' y='77'>cuda_solve   B=1</text><rect x='210' y='65' width='59.91' height='14' fill='#147960'/><text x='682' y='77'>5530.3</text>
+<text x='15' y='102'>cuda_cached   B=1</text><rect x='210' y='90' width='50.76' height='14' fill='#147960'/><text x='682' y='102'>4685.7</text>
+<text x='15' y='127'>openmp   B=8</text><rect x='210' y='115' width='2.26' height='14' fill='#37699a'/><text x='682' y='127'>209.1</text>
+<text x='15' y='152'>cuda_solve   B=8</text><rect x='210' y='140' width='62.99' height='14' fill='#147960'/><text x='682' y='152'>5814.6</text>
+<text x='15' y='177'>cuda_cached   B=8</text><rect x='210' y='165' width='152.88' height='14' fill='#147960'/><text x='682' y='177'>14113.2</text>
+<text x='15' y='202'>openmp   B=32</text><rect x='210' y='190' width='1.65' height='14' fill='#37699a'/><text x='682' y='202'>152.1</text>
+<text x='15' y='227'>cuda_solve   B=32</text><rect x='210' y='215' width='78.79' height='14' fill='#147960'/><text x='682' y='227'>7273.5</text>
+<text x='15' y='252'>cuda_cached   B=32</text><rect x='210' y='240' width='237.23' height='14' fill='#147960'/><text x='682' y='252'>21900.4</text>
+<text x='15' y='277'>openmp   B=128</text><rect x='210' y='265' width='1.35' height='14' fill='#37699a'/><text x='682' y='277'>124.5</text>
+<text x='15' y='302'>cuda_solve   B=128</text><rect x='210' y='290' width='120.17' height='14' fill='#147960'/><text x='682' y='302'>11093.7</text>
+<text x='15' y='327'>cuda_cached   B=128</text><rect x='210' y='315' width='281.92' height='14' fill='#147960'/><text x='682' y='327'>26025.7</text>
+<text x='15' y='352'>numpy_cached   B=1</text><rect x='210' y='340' width='2.27' height='14' fill='#37699a'/><text x='682' y='352'>209.7</text>
+<text x='15' y='377'>numpy_cached   B=8</text><rect x='210' y='365' width='5.13' height='14' fill='#37699a'/><text x='682' y='377'>473.3</text>
+<text x='15' y='402'>numpy_cached   B=32</text><rect x='210' y='390' width='10.82' height='14' fill='#37699a'/><text x='682' y='402'>998.9</text>
+<text x='15' y='427'>numpy_cached   B=128</text><rect x='210' y='415' width='10.93' height='14' fill='#37699a'/><text x='682' y='427'>1009.4</text>
+<text x='15' y='452'>torch_solve   B=1</text><rect x='210' y='440' width='17.00' height='14' fill='#37699a'/><text x='682' y='452'>1569.2</text>
+<text x='15' y='477'>torch_cached   B=1</text><rect x='210' y='465' width='29.39' height='14' fill='#37699a'/><text x='682' y='477'>2713.5</text>
+<text x='15' y='502'>cuda_pybind   B=1</text><rect x='210' y='490' width='33.50' height='14' fill='#147960'/><text x='682' y='502'>3092.7</text>
+<text x='15' y='527'>torch_solve   B=8</text><rect x='210' y='515' width='90.72' height='14' fill='#37699a'/><text x='682' y='527'>8374.5</text>
+<text x='15' y='552'>torch_cached   B=8</text><rect x='210' y='540' width='132.26' height='14' fill='#37699a'/><text x='682' y='552'>12210.1</text>
+<text x='15' y='577'>cuda_pybind   B=8</text><rect x='210' y='565' width='196.27' height='14' fill='#147960'/><text x='682' y='577'>18118.8</text>
+<text x='15' y='602'>torch_solve   B=32</text><rect x='210' y='590' width='164.21' height='14' fill='#37699a'/><text x='682' y='602'>15159.4</text>
+<text x='15' y='627'>torch_cached   B=32</text><rect x='210' y='615' width='377.05' height='14' fill='#37699a'/><text x='682' y='627'>34808.5</text>
+<text x='15' y='652'>cuda_pybind   B=32</text><rect x='210' y='640' width='261.22' height='14' fill='#147960'/><text x='682' y='652'>24114.6</text>
+<text x='15' y='677'>torch_solve   B=128</text><rect x='210' y='665' width='212.41' height='14' fill='#37699a'/><text x='682' y='677'>19608.8</text>
+<text x='15' y='702'>torch_cached   B=128</text><rect x='210' y='690' width='450.00' height='14' fill='#37699a'/><text x='682' y='702'>41542.6</text>
+<text x='15' y='727'>cuda_pybind   B=128</text><rect x='210' y='715' width='285.66' height='14' fill='#147960'/><text x='682' y='727'>26371.2</text>
+</g></svg>
