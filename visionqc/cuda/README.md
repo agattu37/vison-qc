@@ -1,6 +1,6 @@
 # VisionQC · PaDiM scoring in C++ and CUDA
 
-[Run in Colab](https://colab.research.google.com/github/agattu37/vison-qc/blob/main/visionqc/cuda/VisionQC_CppCUDA.ipynb) · [Saved notebook output](VisionQC_CppCUDA.ipynb) · [Raw timings](results.csv)
+[Run in Colab](https://colab.research.google.com/github/agattu37/vison-qc/blob/3add30804e3627a3b3f5210bf3a771a2ec7a3ab7/visionqc/cuda/VisionQC_CppCUDA.ipynb) · [Saved notebook output](VisionQC_CppCUDA.ipynb) · [Raw timings](results.csv)
 
 How much faster can VisionQC produce an anomaly map if only the distance calculation changes? I tested two CUDA kernels on the same 1,024 patches and 100 features per patch that VisionQC uses.
 
