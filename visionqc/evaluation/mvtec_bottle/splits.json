@@ -1,0 +1,3234 @@
+{
+  "root": "data/mvtec/bottle",
+  "seed": 42,
+  "holdout_frac": 0.5,
+  "val_frac": 0.2,
+  "classes": [
+    "good",
+    "broken_large",
+    "broken_small",
+    "contamination"
+  ],
+  "class_to_idx": {
+    "good": 0,
+    "broken_large": 1,
+    "broken_small": 2,
+    "contamination": 3
+  },
+  "splits": {
+    "anomaly_fit": [
+      {
+        "path": "data/mvtec/bottle/train/good/0026.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0005.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0090.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0117.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0028.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0012.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0185.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0133.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0036.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0063.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0072.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0024.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0175.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0119.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0074.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0146.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0032.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0019.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0058.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0002.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0149.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0039.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0140.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0101.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0153.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0080.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0015.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0148.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0092.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0030.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0193.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0025.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0107.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0065.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0158.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0198.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0154.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0174.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0055.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0157.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0124.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0165.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0007.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0139.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0079.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0143.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0162.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0060.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0125.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0203.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0105.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0044.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0116.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0052.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0191.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0144.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0043.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0128.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0086.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0138.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0156.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0204.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0033.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0013.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0020.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0021.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0085.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0121.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0082.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0093.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0037.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0206.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0169.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0048.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0106.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0132.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0017.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0159.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0050.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0129.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0078.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0068.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0200.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0184.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0170.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0027.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0053.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0186.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0201.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0010.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0126.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0147.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0102.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0008.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0181.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0163.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0069.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0066.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0056.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0182.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0187.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0049.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0141.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0031.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0171.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0151.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0038.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0057.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0083.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0084.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0164.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0197.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0114.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0062.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0123.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0131.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0172.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0022.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0167.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0168.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0145.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0115.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0188.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0111.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0103.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0120.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0098.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0150.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0071.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0173.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0207.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0208.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0104.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0045.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0189.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0042.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0064.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0076.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0018.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0001.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0096.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0112.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0110.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0130.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0004.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0011.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0118.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0095.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0000.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0081.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0202.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0180.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0176.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0196.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0029.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0073.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0183.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0178.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0137.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0003.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0179.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0034.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0077.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0075.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0177.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0166.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      }
+    ],
+    "sup_train": [
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0011.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0011_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0013.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0013_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0018.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0018_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0002.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0002_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0005.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0005_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0008.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0008_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0004.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0004_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0001.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0001_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0017.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0017_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0015.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0015_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0003.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0003_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0019.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0019_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0013.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0013_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0000.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0000_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0016.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0016_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0010.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0010_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0002.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0002_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0015.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0015_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0019.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0019_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0002.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0002_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0005.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0005_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0009.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0009_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0003.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0003_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0011.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0011_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0014.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0014_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0020.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0020_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0026.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0000.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0018.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0005.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0090.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0117.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0028.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0012.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0185.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0133.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0036.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0063.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0072.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0024.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0175.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0119.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0074.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0146.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0032.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0019.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0017.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0058.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0002.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0149.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0039.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0140.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0101.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0153.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0080.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0015.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0148.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0092.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0030.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0193.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0025.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0107.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0065.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0158.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0198.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0154.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0174.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0055.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0157.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0124.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0165.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0007.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0139.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0079.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0143.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0162.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0060.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0125.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0203.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0105.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0044.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0116.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0052.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0191.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0144.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0043.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0128.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0086.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0138.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0156.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0204.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0033.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0013.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0020.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0001.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0021.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0085.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0121.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0082.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0093.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0037.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0206.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0169.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0048.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0106.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0132.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0019.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0017.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0012.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0159.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0050.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0129.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0078.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0068.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0200.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0184.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0170.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0027.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0053.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0186.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0201.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0010.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0126.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0147.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0102.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0008.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0181.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0163.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0069.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0066.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0056.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0010.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0182.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0187.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0049.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0141.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0031.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0171.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0006.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0151.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0038.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0057.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0083.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0084.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0164.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0197.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0114.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0062.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0123.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0131.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0172.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0022.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0167.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0168.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0145.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0115.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0188.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0111.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0103.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0120.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0098.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0150.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0071.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0173.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0207.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0208.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0104.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0045.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0189.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0042.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0064.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0076.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0018.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0001.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0096.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0112.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0110.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0130.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0004.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0011.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0118.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0095.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0000.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0081.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0202.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0180.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0176.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0196.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0029.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0073.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0183.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0178.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0137.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0003.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0179.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0034.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0077.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0005.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0075.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0177.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0166.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      }
+    ],
+    "sup_val": [
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0017.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0017_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0016.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0016_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0012.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0012_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0020.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0020_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0001.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0001_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0000.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0000_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0127.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0195.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0009.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0054.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0061.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0014.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0152.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0094.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0160.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0109.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0016.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0016.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0070.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0051.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0059.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0205.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0122.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0134.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0035.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0006.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0040.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0142.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0192.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0088.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0041.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0067.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0100.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0089.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0108.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0113.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0099.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0097.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0023.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0047.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0136.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0046.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0135.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0199.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0194.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0161.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0155.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0087.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0190.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      },
+      {
+        "path": "data/mvtec/bottle/train/good/0091.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "train"
+      }
+    ],
+    "test": [
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0015.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0015_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0009.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0009_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0014.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0014_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0007.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0007_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0012.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0012_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0010.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0010_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0006.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0006_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0019.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0019_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0003.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0003_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_large/0000.png",
+        "label": "broken_large",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_large/0000_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0009.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0009_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0021.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0021_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0006.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0006_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0018.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0018_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0001.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0001_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0004.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0004_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0008.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0008_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0011.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0011_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0007.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0007_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0014.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0014_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0005.png",
+        "label": "broken_small",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/broken_small/0005_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0013.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0013_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0010.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0010_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0018.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0018_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0016.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0016_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0007.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0007_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0017.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0017_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0004.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0004_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0012.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0012_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0008.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0008_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/contamination/0006.png",
+        "label": "contamination",
+        "is_defect": 1,
+        "mask": "data/mvtec/bottle/ground_truth/contamination/0006_mask.png",
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0013.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0002.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0004.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0014.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0009.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0011.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0003.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0008.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0007.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      },
+      {
+        "path": "data/mvtec/bottle/test/good/0015.png",
+        "label": "good",
+        "is_defect": 0,
+        "mask": null,
+        "source": "test"
+      }
+    ]
+  }
+}

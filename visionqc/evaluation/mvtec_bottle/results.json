@@ -1,0 +1,200 @@
+{
+  "run_name": "mvtec_bottle",
+  "dataset": "data/mvtec/bottle",
+  "device": "cuda",
+  "seed": 42,
+  "config": "configs/mvtec_bottle.yaml",
+  "classes": [
+    "good",
+    "broken_large",
+    "broken_small",
+    "contamination"
+  ],
+  "holdout_frac": 0.5,
+  "val_frac": 0.2,
+  "split_sizes": {
+    "anomaly_fit": 166,
+    "sup_train": 201,
+    "sup_val": 50,
+    "test": 41
+  },
+  "image_level": {
+    "classifier": {
+      "threshold": 0.5458245604005573,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "specificity": 1.0,
+      "auroc": 1.0,
+      "aupr": 1.0,
+      "tp": 31,
+      "fp": 0,
+      "tn": 10,
+      "fn": 0,
+      "n": 41
+    },
+    "padim": {
+      "threshold": 104.53724607702799,
+      "accuracy": 0.9512195121951219,
+      "precision": 1.0,
+      "recall": 0.9354838709677419,
+      "f1": 0.9666666666666666,
+      "specificity": 1.0,
+      "auroc": 0.9935483870967742,
+      "aupr": 0.9979513527575442,
+      "tp": 29,
+      "fp": 0,
+      "tn": 10,
+      "fn": 2,
+      "n": 41
+    },
+    "fusion (OR)": {
+      "auroc": null,
+      "aupr": null,
+      "threshold": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "specificity": 1.0,
+      "tp": 31,
+      "tn": 10,
+      "fp": 0,
+      "fn": 0,
+      "n": 41
+    }
+  },
+  "localisation": {
+    "padim": {
+      "n_defective": 31,
+      "peak_hit_rate": 0.8709677419354839,
+      "mean_iou": 0.17422942693858362,
+      "pixel_auroc": 0.9770391082664991,
+      "n_images": 41
+    }
+  },
+  "threshold_choices": {
+    "anomaly (min cost)": {
+      "threshold": 104.53724607702799,
+      "strategy": "min_cost",
+      "expected_cost": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "rationale": "Minimises 10*FN + 1*FP on the validation split. At this point: recall=1.000, precision=1.000, FN=0, FP=0, total cost=0."
+    },
+    "anomaly (recall>=0.9)": {
+      "threshold": 135.13529299383276,
+      "strategy": "recall>=0.90",
+      "expected_cost": null,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "rationale": "Highest threshold achieving recall >= 0.90 on validation, which maximises precision subject to that constraint. Achieved recall=1.000, precision=1.000."
+    },
+    "classifier (min cost)": {
+      "threshold": 0.5458245604005573,
+      "strategy": "min_cost",
+      "expected_cost": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "rationale": "Minimises 10*FN + 1*FP on the validation split. At this point: recall=1.000, precision=1.000, FN=0, FP=0, total cost=0."
+    }
+  },
+  "cost_false_negative": 10.0,
+  "cost_false_positive": 1.0,
+  "thresholds": {
+    "classifier": 0.5458245604005573,
+    "anomaly": 104.53724607702799,
+    "anomaly_p95_good": 63.28551120758057
+  },
+  "classifier_multiclass": {
+    "classes": [
+      "good",
+      "broken_large",
+      "broken_small",
+      "contamination"
+    ],
+    "per_class": {
+      "good": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "broken_large": {
+        "precision": 0.7,
+        "recall": 0.7,
+        "f1": 0.7,
+        "support": 10
+      },
+      "broken_small": {
+        "precision": 0.7692307692307693,
+        "recall": 0.9090909090909091,
+        "f1": 0.8333333333333334,
+        "support": 11
+      },
+      "contamination": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "support": 10
+      }
+    },
+    "macro_f1": 0.8555555555555555,
+    "macro_recall": 0.8522727272727273,
+    "accuracy": 0.8536585365853658,
+    "confusion_matrix": [
+      [
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        10,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        8
+      ]
+    ]
+  },
+  "latency": {
+    "mean_ms": 29.87930948000212,
+    "p50_ms": 29.114757999650465,
+    "p95_ms": 33.96515360009288,
+    "n": 25,
+    "device": "cuda"
+  },
+  "error_analysis": {
+    "false_negatives": [
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0007.png",
+        "true_class": "broken_small",
+        "anomaly_score": 93.85436248779297,
+        "panel": "artifacts/mvtec_bottle/failures/fn_00_broken_small_93.854.png"
+      },
+      {
+        "path": "data/mvtec/bottle/test/broken_small/0008.png",
+        "true_class": "broken_small",
+        "anomaly_score": 94.75762939453125,
+        "panel": "artifacts/mvtec_bottle/failures/fn_01_broken_small_94.758.png"
+      }
+    ],
+    "false_positives": []
+  }
+}
