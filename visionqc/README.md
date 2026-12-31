@@ -40,7 +40,26 @@ flowchart TD
 
 The decision layer combines predictions using thresholds calibrated on validation data. Inspection results include model scores, classification information and decision reasoning.
 
-## Evaluation Results
+## MVTec AD Bottle results
+
+[Colab notebook and training logs](VisionQC_MVTec_Bottle.ipynb)
+
+[Evaluation report](evaluation/mvtec_bottle/results.md) · [Predictions](evaluation/mvtec_bottle/predictions.csv) · [Split manifest](evaluation/mvtec_bottle/splits.json) · [Plots](evaluation/mvtec_bottle/plots)
+
+On 41 held-out bottle images, PaDiM detected 29 of 31 defects and flagged none of the 10 good bottles. Both misses were small breaks. The ResNet18 classifier separated all defective bottles from good ones on this split.
+
+| Image-level detection | AUROC | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| PaDiM | 99.35% | 100% | 93.55% | 96.67% |
+| ResNet18 | 100% | 100% | 100% | 100% |
+
+This is a **custom Bottle holdout**. The supervised classifier used some labeled examples from the original test set. The pipeline reserved 41 images for testing and calibrated thresholds on validation data only. These scores are specific to this split and cannot be compared directly with standard MVTec AD leaderboard results.
+
+![ROC curves on the Bottle holdout](evaluation/mvtec_bottle/plots/roc.png)
+
+Images supplied by [MVTec Software GmbH](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The repository includes evaluation records and charts only for this run.
+
+## Synthetic evaluation results
 
 The following results were generated through the GitHub Actions model evaluation workflow using the synthetic inspection dataset.
 
@@ -120,7 +139,7 @@ Single-image inference was measured on CPU using 25 test images after a warm-up 
 
 Measurements exclude image loading and network overhead.
 
-All reported results are from a synthetic dataset. Performance on real manufacturing images requires separate evaluation.
+The results in this section use the synthetic dataset.
 
 ## Implementation
 
@@ -437,8 +456,7 @@ visionqc/
 
 ## Limitations
 
-- Current published metrics are based on synthetic manufacturing images.
-- The held-out test set contains 78 images.
+- The Bottle test split contains 41 images, including only 10 good examples. The synthetic test split contains 78 images.
 - Scratch classification requires further improvement.
 - PaDiM depends on consistent spatial alignment between images.
 - The current cost ratio is an experimental assumption.
@@ -447,7 +465,7 @@ visionqc/
 
 ## Future improvements
 
-- Evaluate the models on real industrial inspection datasets.
+- Evaluate additional MVTec AD categories and report results per category.
 - Compare PaDiM against PatchCore and the autoencoder baseline.
 - Improve scratch detection using additional training examples.
 - Add confidence intervals for evaluation metrics.
@@ -477,3 +495,4 @@ visionqc/
 ## License
 
 MIT
+

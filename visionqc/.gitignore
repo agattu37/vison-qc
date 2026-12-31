@@ -1,0 +1,7 @@
+/data/
+/artifacts/
+*.pt
+*.pth
+*.tar.xz
+*.zip
+__pycache__/
